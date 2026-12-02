@@ -1,0 +1,35 @@
+name: human-writing-lint
+description: Flag text that reads as machine-written, in Spanish and English. By Aures Software
+author: Aures Software
+branding:
+  icon: edit-3
+  color: purple
+
+inputs:
+  paths:
+    description: Files or folders to check, separated by spaces
+    required: false
+    default: '.'
+  lang:
+    description: auto, es or en
+    required: false
+    default: auto
+  max-warnings:
+    description: Fail when there are more warnings than this. Leave empty to only fail on errors
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Run human-writing-lint
+      shell: bash
+      env:
+        HW_PATHS: ${{ inputs.paths }}
+        HW_LANG: ${{ inputs.lang }}
+        HW_MAX_WARNINGS: ${{ inputs.max-warnings }}
+      run: |
+        read -r -a paths <<< "$HW_PATHS"
+        args=("${paths[@]}" --format github --lang "$HW_LANG")
+        [ -n "$HW_MAX_WARNINGS" ] && args+=(--max-warnings "$HW_MAX_WARNINGS")
+        node "${{ github.action_path }}/bin/hwlint.js" "${args[@]}"

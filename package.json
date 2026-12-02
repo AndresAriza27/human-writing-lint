@@ -1,0 +1,48 @@
+{
+  "name": "aures-human-writing-lint",
+  "version": "0.1.0",
+  "description": "A linter for text that reads as machine-written, in Spanish and English. Catches dashes, \"not just X, but Y\", empty verbs and the rest of the usual AI tells",
+  "type": "module",
+  "bin": {
+    "hwlint": "bin/hwlint.js",
+    "human-writing-lint": "bin/hwlint.js"
+  },
+  "exports": {
+    ".": "./src/lint.js",
+    "./rules": "./src/rules.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint:docs": "node bin/hwlint.js README.md README.es.md CHANGELOG.md"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "writing",
+    "linter",
+    "ai",
+    "ai-detection",
+    "copywriting",
+    "spanish",
+    "español",
+    "markdown",
+    "style-guide",
+    "cli"
+  ],
+  "author": "Andrés Ariza <hola@auressoftware.com> (https://www.auressoftware.com)",
+  "homepage": "https://github.com/AndresAriza27/human-writing-lint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndresAriza27/human-writing-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AndresAriza27/human-writing-lint/issues"
+  },
+  "license": "MIT"
+}

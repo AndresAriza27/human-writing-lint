@@ -1,0 +1,11 @@
+{
+  "lang": "auto",
+  "extensions": [".md", ".mdx", ".txt", ".html"],
+  "ignore": ["CHANGELOG.md", "content/legal/**"],
+  "allow": ["robust"],
+  "rules": {
+    "ai-vocabulary": "error",
+    "colon-title": "off"
+  },
+  "maxWarnings": 10
+}
